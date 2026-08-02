@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>《奏界・斬響》官方網站 | KANADE REALM : ZANKYO</title>
+    <!-- 引入 Google Fonts 字體 -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800;900&family=Noto+Serif+JP:wght@500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================
+           全域與《奏界・斬響》視覺風格設定
+           ========================================== */
+        :root {
+            --bg-dark: #040507;
+            --panel-bg: rgba(15, 19, 28, 0.85);
+            --gold-primary: #c5a880;
+            --gold-light: #e5c79d;
+            --gold-accent: #ffd700;
+            --text-sub: #8da0b6;
+            --border-gold: rgba(197, 168, 128, 0.25);
+            --ether-glow: rgba(197, 168, 128, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            font-family: 'Noto Serif JP', 'Cinzel', serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 50% 20%, rgba(37, 53, 76, 0.3) 0%, transparent 60%),
+                radial-gradient(circle at 80% 80%, rgba(197, 168, 128, 0.05) 0%, transparent 40%);
+            background-attachment: fixed;
+        }
+
+        /* 頂部導航欄 (Header) */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(4, 5, 7, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-gold);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            height: 75px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.8);
+        }
+
+        .logo-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .logo-title {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: var(--gold-light);
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(229, 199, 157, 0.3);
+        }
+
+        .logo-subtitle {
+            font-family: 'Cinzel', monospace;
+            font-size: 0.65rem;
+            color: var(--text-sub);
+            letter-spacing: 2px;
+        }
+
+        nav {
+            display: flex;
+            gap: 8px;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-sub);
+            padding: 10px 20px;
+            font-family: 'Noto Serif JP', 'Cinzel', sans-serif;
+            font-size: 0.9rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            position: relative;
+            letter-spacing: 1px;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            color: var(--gold-light);
+            text-shadow: 0 0 8px rgba(229, 199, 157, 0.5);
+        }
+
+        .nav-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--gold-primary);
+            box-shadow: 0 0 8px var(--gold-primary);
+        }
+
+        .social-group {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(15, 19, 28, 0.9);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: bold;
+            font-family: 'Cinzel', monospace;
+            transition: all 0.2s ease;
+        }
+
+        .social-btn:hover {
+            background: var(--gold-primary);
+            color: var(--bg-dark);
+            box-shadow: 0 0 12px var(--gold-primary);
+            transform: translateY(-2px);
+        }
+
+        /* 內容主要區域 */
+        main {
+            flex: 1;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .page-section {
+            display: none;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 主頁 Hero 區塊 */
+        .hero-banner {
+            position: relative;
+            background: linear-gradient(135deg, rgba(21, 26, 38, 0.9) 0%, rgba(11, 14, 20, 0.95) 100%);
+            border: 1px solid var(--border-gold);
+            border-radius: 6px;
+            padding: 60px 40px;
+            margin-bottom: 40px;
+            text-align: center;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .hero-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle, var(--ether-glow) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--gold-light);
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(229, 199, 157, 0.4);
+        }
+
+        .hero-subtitle {
+            font-family: 'Cinzel', serif;
+            color: var(--text-sub);
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        /* 雙按鈕容器群組 */
+        .hero-btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .play-now-btn {
+            display: inline-block;
+            padding: 15px 35px;
+            background: linear-gradient(135deg, #a17f51 0%, #c5a880 100%);
+            border: 1px solid #fff;
+            color: #040507;
+            font-size: 1rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-decoration: none;
+            box-shadow: 0 0 20px rgba(197, 168, 128, 0.3);
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+
+        .play-now-btn:hover {
+            background: linear-gradient(135deg, #c5a880 0%, #e5c79d 100%);
+            box-shadow: 0 0 30px rgba(229, 199, 157, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .play-now-btn.secondary {
+            background: rgba(15, 19, 28, 0.9);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-light);
+            box-shadow: none;
+        }
+
+        .play-now-btn.secondary:hover {
+            background: rgba(197, 168, 128, 0.15);
+            border-color: var(--gold-accent);
+            color: #ffffff;
+            box-shadow: 0 0 20px rgba(197, 168, 128, 0.3);
+        }
+
+        /* 公告欄 (News Section) */
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px dashed var(--border-gold);
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            color: var(--gold-light);
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .news-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .news-item {
+            background: var(--panel-bg);
+            border-left: 4px solid var(--gold-primary);
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .news-item:hover {
+            border-left-color: var(--gold-accent);
+            background: linear-gradient(90deg, rgba(30, 37, 54, 0.9) 0%, rgba(16, 21, 31, 0.95) 100%);
+            transform: translateX(5px);
+        }
+
+        .news-date {
+            font-family: 'Cinzel', monospace;
+            color: var(--gold-primary);
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+
+        .news-tag {
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 3px;
+            background: rgba(197, 168, 128, 0.15);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-light);
+            white-space: nowrap;
+        }
+
+        .news-title-text {
+            color: #ffffff;
+            font-size: 0.95rem;
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* ==========================================
+           【奏界觀】長篇故事敘事風樣式
+           ========================================== */
+        .story-container {
+            max-width: 860px;
+            margin: 30px auto;
+            background: var(--panel-bg);
+            border: 1px solid var(--border-gold);
+            border-radius: 6px;
+            padding: 50px 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            position: relative;
+        }
+
+        .story-lead {
+            text-align: center;
+            font-size: 1.25rem;
+            color: var(--gold-light);
+            line-height: 2.2;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+
+        .story-divider {
+            width: 80px;
+            height: 1px;
+            background: var(--gold-primary);
+            margin: 0 auto 40px;
+            box-shadow: 0 0 8px var(--gold-primary);
+        }
+
+        .story-paragraph {
+            color: #d1dbe5;
+            font-size: 1rem;
+            line-height: 2.2;
+            letter-spacing: 1.5px;
+            margin-bottom: 28px;
+            text-align: justify;
+        }
+
+        .story-highlight {
+            border-left: 3px solid var(--gold-primary);
+            background: rgba(197, 168, 128, 0.05);
+            padding: 20px 25px;
+            margin: 35px 0;
+            color: var(--gold-light);
+            font-style: italic;
+            line-height: 2;
+        }
+
+        /* FAQ 卡片 */
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .faq-item {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-gold);
+            border-radius: 4px;
+            padding: 20px 25px;
+        }
+
+        .faq-question {
+            color: var(--gold-light);
+            font-size: 1.05rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .faq-question::before {
+            content: 'Q.';
+            font-family: 'Cinzel', serif;
+            color: var(--gold-accent);
+            font-size: 1.2rem;
+        }
+
+        .faq-answer {
+            color: var(--text-sub);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            padding-left: 28px;
+        }
+
+        /* 頁尾 (Footer & 12+ 分級標示) */
+        footer {
+            background: #020304;
+            border-top: 1px solid var(--border-gold);
+            padding: 40px 20px 30px;
+            margin-top: auto;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+            text-align: center;
+        }
+
+        .footer-notice {
+            font-size: 0.75rem;
+            color: var(--text-sub);
+            max-width: 800px;
+            line-height: 1.6;
+            border-bottom: 1px dashed rgba(197, 168, 128, 0.15);
+            padding-bottom: 20px;
+            width: 100%;
+        }
+
+        .rating-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            max-width: 600px;
+            background: rgba(15, 19, 28, 0.6);
+            border: 1px solid rgba(197, 168, 128, 0.15);
+            padding: 12px 20px;
+            border-radius: 4px;
+        }
+
+        .rating-icon {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+        }
+
+        .rating-info {
+            text-align: left;
+            font-size: 0.72rem;
+            color: var(--text-sub);
+            line-height: 1.5;
+        }
+
+        .rating-title {
+            color: var(--gold-light);
+            font-weight: bold;
+            margin-bottom: 2px;
+        }
+
+        .footer-copyright {
+            font-family: 'Cinzel', monospace;
+            font-size: 0.75rem;
+            color: rgba(197, 168, 128, 0.5);
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. 頂部導航欄 (Header) -->
+    <header>
+        <div class="logo-group" onclick="switchTab('home')">
+            <div>
+                <div class="logo-title">奏界・斬響</div>
+                <div class="logo-subtitle">KANADE REALM : ZANKYO</div>
+            </div>
+        </div>
+
+        <!-- 分頁導航按鈕 -->
+        <nav>
+            <button class="nav-btn active" onclick="switchTab('home')">首頁</button>
+            <button class="nav-btn" onclick="switchTab('news')">最新公告</button>
+            <button class="nav-btn" onclick="switchTab('about')">奏界觀</button>
+            <button class="nav-btn" onclick="switchTab('faq')">常見問題</button>
+        </nav>
+
+        <!-- 社群網站連結 -->
+        <div class="social-group">
+            <a href="https://www.youtube.com/@susfries-osu" target="_blank" class="social-btn" title="YouTube">YT</a>
+        </div>
+    </header>
+
+    <!-- 2. 主要內容區域 (Main Content) -->
+    <main>
+        <!-- 【首頁分頁】 -->
+        <section id="tab-home" class="page-section active">
+            <div class="hero-banner">
+                <div class="hero-title">奏界・斬響</div>
+                <div class="hero-subtitle">// 凝聚乙太・斬斷共鳴 //</div>
+                
+                <div class="hero-btn-group">
+                    <a href="http://tpe-cht1.taiwanfrp.me:55555/mg/" class="play-now-btn">線上遊玩 (ONLINE)</a>
+                    <a href="https://drive.google.com/drive/folders/1ZpNf_Gz1v9YEa-YUswbE6XRCZiaALCEw?usp=drive_link" download class="play-now-btn secondary">單機下載 (OFFLINE)</a>
+                </div>
+            </div>
+
+            <div class="section-header">
+                <div class="section-title">// 最新資訊 (NEWS)</div>
+                <button class="nav-btn" onclick="switchTab('news')">查看更多 &gt;</button>
+            </div>
+
+            <!-- 由 JS 動態渲染前 3 則最新公告 -->
+            <div id="home-news-list" class="news-list"></div>
+        </section>
+
+        <!-- 【最新公告分頁】 -->
+        <section id="tab-news" class="page-section">
+            <div class="section-header">
+                <div class="section-title">// 奏界公告板 (ANNOUNCEMENTS)</div>
+            </div>
+            
+            <!-- 由 JS 動態渲染所有公告 -->
+            <div id="all-news-list" class="news-list"></div>
+        </section>
+
+        <!-- 【奏界觀 / 世界觀介紹分頁】 -->
+        <section id="tab-about" class="page-section">
+            <div class="section-header">
+                <div class="section-title">// 奏界觀 (WORLD VIEW)</div>
+            </div>
+
+            <div class="story-container">
+                <div class="story-lead">
+                    「當世間的思念與樂音匯聚於漆黑虛空，『奏界』便由此誕生。」
+                </div>
+
+                <div class="story-divider"></div>
+
+                <p class="story-paragraph">
+                    在現實與夢境交界之處，存在著一個沒有時間與空間概念的領域——<b>【奏界】</b>。人們在現實世界中所演奏的旋律、歌唱的心願，甚至是隱藏於心底無法言說的情感，都會化為無數泛著微光的金色微粒「乙太（Ether）」，在此靜靜浮沉。
+                </p>
+
+                <div class="story-highlight">
+                    「失去秩序的殘響將化為雜音，唯有憑藉絕對的集中與意志，方能重新還原音樂最初的模樣。」
+                </div>
+
+                <p class="story-paragraph">
+                    當無數乙太交織凝聚，便會形成記錄著各種樂章的「聲軌」。然而，若長久沒有人去傾聽與響應，這些旋律將會逐漸失去節奏與秩序，轉化為紊亂狂暴的「失序殘響」，試圖將奏界的和諧吞噬殆盡。
+                </p>
+
+                <p class="story-paragraph">
+                    被命運召喚至此的「奏者」，肩負著劃破虛空的使命。透過神殿中的「斬響之儀」，奏者以指尖精準擊打節奏，斬斷失序的雜音，讓純淨的音符再度共鳴。每一次斬響，不僅是拯救失控旋律的考驗，也是將靈魂深處的記憶與力量深刻印印於神殿深處的印記。
+                </p>
+            </div>
+        </section>
+
+        <!-- 【常見問題分頁】 -->
+        <section id="tab-faq" class="page-section">
+            <div class="section-header">
+                <div class="section-title">// 常見問題 (FREQUENTLY ASKED QUESTIONS)</div>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">「線上遊玩」與「單機下載」有什麼差別？</div>
+                    <div class="faq-answer">
+                        線上版本可直接於瀏覽器遊玩，含有線上排行榜及更多功能。<br>單機版本需下載zip檔案解壓縮開啟html遊玩，譜面編織功能僅限單機版可以使用，<br>你可以使用官網提供的上傳圖譜表單傳送你製作好的圖譜，等待圖譜進入線上版排行榜。
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">節奏遊戲流暢度(FPS)與垂直同步(VSync)說明</div>
+                    <div class="faq-answer">
+                        <p>本遊戲採用瀏覽器標準的原生渲染機制（requestAnimationFrame），<strong>遊戲本身不會強制開啟或關閉垂直同步</strong>。</p>
+                        <ul>
+                            <li><strong>幀率 (FPS) 決定因素：</strong>遊戲的運行幀率主要取決於您螢幕的「刷新率」（例如 60Hz、144Hz 或 240Hz）以及瀏覽器/顯卡設定。</li>
+                            <li><strong>如何達到更高 FPS：</strong>若您的螢幕支援高刷新率（如 144Hz+），只要在瀏覽器或顯卡驅動（NVIDIA / AMD）中未限制幀率，遊戲即可達到對應的高 FPS 流暢度。</li>
+                            <li><strong>畫面撕裂或卡頓問題：</strong>若遊玩時感覺畫面不流暢，建議檢查瀏覽器是否已開啟「硬體加速」（Hardware Acceleration）功能。</li>
+                        </ul>
+                    </div>
+                </div>
+				<div class="faq-item">
+                    <div class="faq-question">遊戲排名</div>
+                    <div class="faq-answer">
+                        <p>本遊戲線上版本含有全球排行榜及圖譜排行榜</p>
+						<li><strong>全球排行：</strong>使用PP數量(Total Rating)高低計算</li>
+						<li><strong>圖譜排行：</strong>使用圖譜分數高低計算</li>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">這款遊戲 PP 是如何計算的？</div>
+                    <div class="faq-answer">
+                        <p>本遊戲的 <strong>PP (Performance Points)</strong> 是衡量玩家整體奏界實力的綜合指標，分為「單曲 PP」與「個人總 PP」：</p>
+        
+                        <p><strong>1. 單曲 PP (Single Song PP)：</strong></p>
+                        <ul>
+                            <li><strong>準確率 (Acc) 權重極高：</strong>準確率越接近 100%，PP 成長幅度越大 (低於 60% 則不計分)。</li>
+                            <li><strong>譜面星級加成：</strong>演奏越高難度 (Lv) 的譜面，獲得的基礎 PP 越高。</li>
+                            <li><strong>Miss 嚴厲懲罰：</strong>斷 Combo (Miss) 會大幅削減 PP，每多 1 個 Miss，該局 PP 約直接扣除 32%。</li>
+                        </ul>
+
+                        <p><strong>2. 個人總 PP (Total Weighted PP)：</strong></p>
+                        <ul>
+                            <li>系統會選取你在<strong>每首歌曲獲得的最佳 PP 成績</strong>並進行高低排序。</li>
+                            <li>採用 <strong>95% 遞減加權機制</strong> 相加（最高得分佔 100% 權重，第二高佔 95%，第三高佔 90.25%...），因此嘗試刷高未滿分的歌曲或挑戰高難度譜面是提升總 PP 的最佳途徑！</li>
+                        </ul>
+                        <p><em>※ 注意：開啟 AUTO 自動演奏模式時，結算僅提供理論值測量，成績將不計入個人總 PP 紀錄中。</em></p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">這款遊戲如何遊玩</div>
+                    <div class="faq-answer">
+                        採用 3 軌道下落式模式，對應鍵盤的 <mark style="background:rgba(197,168,128,0.2); color:#fff; padding:0 4px;">D / J / K</mark>，未來將提供自由更改按鍵配置之功能。
+                    </div>
+                </div>
+				<div class="faq-item">
+                    <div class="faq-question">這款遊戲是用什麼製作的</div>
+                    <div class="faq-answer">
+                        <p>遊戲使用<strong>HTML、 Javascript、 CSS</strong>製作，<strong>Node.js</strong>做為後端伺服器運作， <strong>Mysql</strong>做為後端儲存庫。</p>
+						<p>遊戲同時運用了<strong>Gemini、 Claude、 Manus</strong>等AI進行代碼輔助。</p>
+						<p>遊戲均<strong>無使用</strong>AI生圖技術。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 3. 頁尾 (Footer & Notice) -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-notice">
+                【注意事項】<br>
+                本網站及遊戲作品《奏界・斬響》僅供學習與交流展示使用。本遊戲內包含之音樂作品與圖片素材，其著作權均歸原創作者所有。未經許可，請勿將本站資源用於商業用途。
+            </div>
+
+            <!-- 12+ 遊戲分級資訊 -->
+            <div class="rating-box">
+                <img class="rating-icon" src="https://assets.xboxservices.com/assets/2f/2f/2f2fb26b-ffaf-45e5-b601-355c044c8f59.svg?n=ZH-TW_12%252b_68x68.svg" alt="保護級 12+">
+                <div class="rating-info">
+                    <div class="rating-title">輔導級 12+ (PG-12)</div>
+                    <div>本遊戲部分內容涉及：不當言語、性（部分曲目背景或卡面角色穿著凸顯性特徵之服裝）。十二歲以上之人始得使用。</div>
+                </div>
+            </div>
+
+            <div class="footer-copyright">
+                &copy; 2026 KANADE REALM : ZANKYO ALL RIGHTS RESERVED.
+            </div>
+        </div>
+    </footer>
+
+    <!-- 分頁切換腳本 -->
+    <script>
+        function switchTab(tabId) {
+            document.querySelectorAll('.page-section').forEach(el => {
+                el.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-btn').forEach(el => {
+                el.classList.remove('active');
+            });
+
+            const targetTab = document.getElementById('tab-' + tabId);
+            if (targetTab) {
+                targetTab.classList.add('active');
+            }
+
+            const activeBtn = Array.from(document.querySelectorAll('.nav-btn')).find(btn => 
+                btn.getAttribute('onclick') && btn.getAttribute('onclick').includes(tabId)
+            );
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+
+    <!-- 引入外部公告腳本 -->
+    <script src="announcement.js"></script>
+</body>
+</html>

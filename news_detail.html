@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>公告詳情 | 《奏界・斬響》</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800;900&family=Noto+Serif+JP:wght@500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #040507;
+            --panel-bg: rgba(15, 19, 28, 0.85);
+            --gold-primary: #c5a880;
+            --gold-light: #e5c79d;
+            --gold-accent: #ffd700;
+            --text-sub: #8da0b6;
+            --border-gold: rgba(197, 168, 128, 0.25);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            font-family: 'Noto Serif JP', 'Cinzel', serif;
+            min-height: 100vh;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .detail-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--panel-bg);
+            border: 1px solid var(--border-gold);
+            border-radius: 6px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+        }
+
+        .back-btn {
+            display: inline-block;
+            color: var(--gold-light);
+            text-decoration: none;
+            margin-bottom: 25px;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .back-btn:hover {
+            color: var(--gold-accent);
+        }
+
+        .detail-header {
+            border-bottom: 1px dashed var(--border-gold);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .detail-meta {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 12px;
+        }
+
+        .news-date {
+            font-family: 'Cinzel', monospace;
+            color: var(--gold-primary);
+            font-size: 0.9rem;
+        }
+
+        .news-tag {
+            font-size: 0.75rem;
+            padding: 2px 10px;
+            border-radius: 3px;
+            background: rgba(197, 168, 128, 0.15);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-light);
+        }
+
+        .detail-title {
+            font-size: 1.8rem;
+            color: var(--gold-light);
+            line-height: 1.4;
+        }
+
+        .detail-img {
+            width: 100%;
+            max-height: 450px;
+            object-fit: cover;
+            border-radius: 4px;
+            border: 1px solid var(--border-gold);
+            margin-bottom: 30px;
+        }
+
+        .detail-content {
+            color: #d1dbe5;
+            line-height: 2;
+            font-size: 1.05rem;
+        }
+
+        .detail-content h3 {
+            color: var(--gold-light);
+            margin: 25px 0 10px 0;
+            border-left: 3px solid var(--gold-primary);
+            padding-left: 10px;
+        }
+
+        .detail-content p {
+            margin-bottom: 15px;
+        }
+
+        .detail-content ul {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="detail-container">
+        <a href="index.html" class="back-btn">&lt; 返回官網首頁</a>
+
+        <article id="news-detail-box">
+            <!-- 由 JS 自動填入內容 -->
+            <p>載入中...</p>
+        </article>
+    </div>
+
+    <!-- 引入相同的公告資料集 -->
+    <script src="announcement.js"></script>
+
+    <!-- 解析 ID 與渲染內頁的邏輯 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. 從網址取得 ?id=xxx 參數
+            const urlParams = new URLSearchParams(window.location.search);
+            const newsId = urlParams.get('id');
+
+            const container = document.getElementById('news-detail-box');
+
+            // 2. 在資料中搜尋對應 ID 的公告
+            const news = announcementsData.find(item => item.id === newsId);
+
+            if (news) {
+                // 3. 渲染公告資料與圖片
+                container.innerHTML = `
+                    <div class="detail-header">
+                        <div class="detail-meta">
+                            <span class="news-date">${news.date}</span>
+                            <span class="news-tag">${news.tag}</span>
+                        </div>
+                        <h1 class="detail-title">${news.title}</h1>
+                    </div>
+                    ${news.image ? `<img src="${news.image}" class="detail-img" alt="${news.title}">` : ''}
+                    <div class="detail-content">
+                        ${news.content}
+                    </div>
+                `;
+            } else {
+                container.innerHTML = `<h2>找不到此公告</h2><p>該公告可能已被刪除或網址不正確。</p>`;
+            }
+        });
+    </script>
+</body>
+</html>
