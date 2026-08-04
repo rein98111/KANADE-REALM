@@ -1,10 +1,10 @@
 // 公告資料陣列
 const announcementsData = [
-{
+    {
     id: "2026080301",
     date: "2026.08.03",
-    tag: "通知",
-    title: "可透過單機版本製作譜面，並寄郵件嘗試進榜",
+    tag: "置頂 / 圖譜",
+    title: "譜面上傳(透過電子郵件郵寄)與進榜規範",
     content: `
         <h2>自製譜面上傳與審核機制說明</h2>
         <p>各位奏者大家好！</p>
@@ -32,7 +32,14 @@ const announcementsData = [
             <li>譜面標題、作曲家、製作者必填，不可空白</li>
             <li>譜面必須可玩</li>
             <li>歌曲分類與標題一致</li>
-        </ul>
+			<li>難度名沒有特別限制，想不到可以直接參考以下難度名</li>
+			<p>Easy, Beginner, EZ, Novice, BASIC / BSC</p>
+			<p>Normal, Basic, NM, Medium, NOVICE / NOV, Past, Whisper</p>
+			<p>Hard, Hyper, Difficult, HD, ADVANCED / ADV, Present, Acoustic</p>
+			<p>Insane, Another, Expert, MX, SHD, EX, EXHAUST / EXH, Future, Ultra, Lunatic</p>
+			<p>Expert, Black Another, Challenge, SC, EX, INFINITE / INF, GRAVITY / GRV, MAXIMUM / MXM, ULTMATE / ULT, Eternal, Master, Chaos, Extra, Special, Extra Stage, Phanmtasm</p>
+			<p>Leggendaria, HEAVENLY / HVN, VIVID / VVD, EXCEED / XCD, Beyond, Re:MASTER, ULTIMA / WORLD'S END, LUNATIC, Glitch / Crash</p>
+		</ul>
 
         <h3>投稿注意事項</h3>
         <ul>
@@ -41,7 +48,30 @@ const announcementsData = [
 
         <p><strong>期待收到大家的精彩創作！</strong></p>
     `
-},
+    },
+    {
+        id: "2026080401",
+        date: "2026.08.04",
+        tag: "通知",
+        title: "奏界・斬響 | KANADE REALM : ZANKYO 單機版本會在下一張譜面製作完成後開放下載",
+        image: "https://i.ytimg.com/vi/05O0OArLCdk/maxresdefault.jpg", // 填入你的圖片網址
+        content: `
+        <h2>奏界・斬響 單機版本（譜面編輯器）即將開放！</h2>
+        <p>各位奏者大家好！</p>
+        <p>為了讓大家能夠自由創作屬於自己的演奏殘響，<strong>《奏界・斬響 | KANADE REALM : ZANKYO》</strong> 的單機離線版本（含譜面製作工具）已進入最後測試階段！</p>
+
+        <h3>開放下載時程說明</h3>
+        <ul>
+            <li><strong>開放時間：</strong>團隊目前正全力製作下一張全新官方譜面中，待該譜面<strong>製作並測試完成後</strong>，將隨即釋出單機版本的檔案！</li>
+            <li><strong>下載內容：</strong>包含遊戲單機主程式與完整譜面編輯器（Editor），玩家可直接在單機環境下進行譜面創作、音效對時與現場調試。</li>
+        </ul>
+
+        <h3>自製譜面與線上進榜</h3>
+        <p>單機版本製作完成的譜面，可透過先前公告的 <strong>Email 郵寄審核機制</strong> 進行投稿。通過品質審核後，該譜面將有機會納入線上版本！</p>
+
+        <p>請持續關注官方後續公告，感謝大家的支持與耐心等待！</p>
+        `
+    },
     {
         id: "2026080202",
         date: "2026.08.02",
@@ -64,7 +94,7 @@ const announcementsData = [
     {
         id: "2026080201",
         date: "2026.08.02",
-        tag: "新譜面",
+        tag: "圖譜",
         title: "【Lyrith -迷宮リリス-】 被加到排行榜了！",
         image: "https://i1.sndcdn.com/artworks-000246257415-gox2qd-t500x500.jpg",
         content: `
